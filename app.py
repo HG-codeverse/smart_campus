@@ -8,8 +8,11 @@ from models.notice import Notice
 from models.timetable import Timetable
 from datetime import date
 from datetime import datetime
+import os
+
+os.makedirs("instance", exist_ok=True)
 app = Flask(__name__)
-app.secret_key = "smart_campus_secret"
+app.secret_key = os.environ.get("SECRET_KEY", "smart_campus_secret")
 
 # Database configuration
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///smart_campus.db"
