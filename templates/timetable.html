@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Class Timetable</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-calendar-alt"></i> Class Timetable</h1>
+            </div>
+            <a href="/student-dashboard" class="logout-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+        
+        <nav class="breadcrumb" style="margin-bottom: 20px; color: white;">
+            <a href="/student-dashboard" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-home"></i> Home</a>
+            <span style="margin: 0 10px;">/</span>
+            <span style="color: white;"><i class="fas fa-calendar-alt"></i> Timetable</span>
+        </nav>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="flash-success">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="table-container">
+            {% if timetable %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-calendar-day"></i> Day</th>
+                            <th><i class="fas fa-book-open"></i> Subject</th>
+                            <th><i class="fas fa-clock"></i> Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in timetable %}
+                        <tr>
+                            <td>{{ row.day }}</td>
+                            <td>{{ row.subject }}</td>
+                            <td>{{ row.time_slot }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty-message"><i class="fas fa-calendar-times" style="display: block; font-size: 48px; margin-bottom: 15px;"></i> No timetable available</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+</body>
+</html>

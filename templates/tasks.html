@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-tasks"></i> My Tasks</h1>
+            </div>
+            <a href="/student-dashboard" class="logout-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+        
+        <nav class="breadcrumb" style="margin-bottom: 20px; color: white;">
+            <a href="/student-dashboard" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-home"></i> Home</a>
+            <span style="margin: 0 10px;">/</span>
+            <span style="color: white;"><i class="fas fa-tasks"></i> My Tasks</span>
+        </nav>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="flash-success">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="form-group" style="margin-bottom: 20px; max-width: 300px;">
+            <input type="text" id="taskSearch" placeholder="🔍 Search tasks..." onkeyup="filterTasks()" style="width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px;">
+        </div>
+        
+        {% if tasks %}
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                {% for task in tasks %}
+                <div class="task-card {% if task.status == 'Completed' %}completed{% else %}pending{% endif %}">
+                    <h3><i class="fas fa-clipboard"></i> {{ task.title }}</h3>
+                    <p>{{ task.description }}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge {% if task.status == 'Completed' %}completed{% else %}pending{% endif %}">
+                            {% if task.status == "Completed" %}
+                            <i class="fas fa-check-circle"></i> Completed
+                            {% else %}
+                            <i class="fas fa-clock"></i> Pending
+                            {% endif %}
+                        </span>
+                        {% if task.status == "Pending" %}
+                        <a href="/complete-task/{{ task.id }}" class="submit-btn" style="text-decoration: none; padding: 8px 16px; font-size: 14px;" onclick="return confirm('Mark this task as completed?');"><i class="fas fa-check"></i> Mark Completed</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="table-container">
+                <p class="empty-message"><i class="fas fa-inbox" style="display: block; font-size: 48px; margin-bottom: 15px;"></i> No Tasks Assigned</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+        function filterTasks() {
+            const search = document.getElementById('taskSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.task-card');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                card.style.display = (title.includes(search) || desc.includes(search)) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-calendar-check"></i> My Attendance</h1>
+            </div>
+            <a href="/student-dashboard" class="logout-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+        
+        <nav class="breadcrumb" style="margin-bottom: 20px; color: white;">
+            <a href="/student-dashboard" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-home"></i> Home</a>
+            <span style="margin: 0 10px;">/</span>
+            <span style="color: white;"><i class="fas fa-calendar-check"></i> Attendance</span>
+        </nav>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="flash-success">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="form-container">
+            <form method="GET">
+                <div class="form-group" style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label><i class="fas fa-filter"></i> Select Month</label>
+                        <input type="month" name="month" value="{{ selected_month if selected_month else '' }}">
+                    </div>
+                    <button type="submit" class="submit-btn"><i class="fas fa-search"></i> Apply Filter</button>
+                    {% if selected_month %}
+                    <a href="/attendance" class="logout-btn"><i class="fas fa-times"></i> Show All</a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+        
+        <br>
+        
+        <div class="table-container">
+            <h2><i class="fas fa-chart-bar"></i> Attendance Summary</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div class="attendance-card">
+                    <h3><i class="fas fa-calendar"></i> Total Classes</h3>
+                    <div class="value">{{ total }}</div>
+                </div>
+                <div class="attendance-card">
+                    <h3><i class="fas fa-check-circle"></i> Present</h3>
+                    <div class="value" style="color: #38a169;">{{ present }}</div>
+                </div>
+                <div class="attendance-card">
+                    <h3><i class="fas fa-times-circle"></i> Absent</h3>
+                    <div class="value" style="color: #e53e3e;">{{ absent }}</div>
+                </div>
+                <div class="attendance-card percentage">
+                    <h3><i class="fas fa-percentage"></i> Attendance %</h3>
+                    <div class="value">{{ percentage }}%</div>
+                </div>
+            </div>
+            
+            <h2><i class="fas fa-history"></i> Attendance History</h2>
+            {% if records %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-calendar"></i> Date</th>
+                            <th><i class="fas fa-info-circle"></i> Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                        <tr>
+                            <td>{{ record.date }}</td>
+                            <td>
+                                {% if record.status == "Present" %}
+                                <span class="status-completed"><i class="fas fa-check"></i> Present</span>
+                                {% else %}
+                                <span style="color: #e53e3e;"><i class="fas fa-times"></i> Absent</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty-message"><i class="fas fa-history" style="display: block; font-size: 48px; margin-bottom: 15px;"></i> No attendance records found</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+</body>
+</html>

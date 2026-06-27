@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Signup</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h1>
+            <i class="fas fa-user-plus"></i>
+            Student Registration
+        </h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>
+                <i class="fas fa-user"></i>
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                required>
+
+            <label>
+                <i class="fas fa-envelope"></i>
+                Email
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required>
+
+            <label>
+                <i class="fas fa-id-card"></i>
+                Roll Number
+            </label>
+
+            <input
+                type="text"
+                name="roll_no"
+                placeholder="Example: 23CSE101"
+                required>
+
+            <label>
+                <i class="fas fa-building"></i>
+                Department
+            </label>
+
+            <select name="department" required>
+
+                <option value="">
+                    Select Department
+                </option>
+
+                <option value="Computer Science Engineering">
+                    Computer Science Engineering (CSE)
+                </option>
+
+                <option value="Information Technology">
+                    Information Technology (IT)
+                </option>
+
+                <option value="Electronics and Communication Engineering">
+                    Electronics & Communication Engineering (ECE)
+                </option>
+
+                <option value="Electrical Engineering">
+                    Electrical Engineering (EE)
+                </option>
+
+                <option value="Mechanical Engineering">
+                    Mechanical Engineering (ME)
+                </option>
+
+                <option value="Civil Engineering">
+                    Civil Engineering (CE)
+                </option>
+
+            </select>
+
+            <label>
+                <i class="fas fa-lock"></i>
+                Password
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                required>
+
+            <button type="submit">
+
+                <i class="fas fa-user-check"></i>
+
+                Register
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/">
+
+            <button type="button">
+
+                <i class="fas fa-arrow-left"></i>
+
+                Back to Home
+
+            </button>
+
+        </a>
+
+        <br><br>
+
+        <p>
+
+            Already have an account?
+
+            <a href="/student/login">
+
+                Student Login
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

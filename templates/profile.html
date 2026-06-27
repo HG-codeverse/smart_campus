@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Student Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="header">
+
+        <div>
+            <h1>
+                <i class="fas fa-user-graduate"></i>
+                Student Profile
+            </h1>
+        </div>
+
+        <a href="/student-dashboard" class="logout-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <nav class="breadcrumb" style="margin-bottom:20px;color:white;">
+
+        <a href="/student-dashboard"
+           style="color:rgba(255,255,255,0.8);text-decoration:none;">
+
+            <i class="fas fa-home"></i>
+
+            Home
+
+        </a>
+
+        <span style="margin:0 10px;">/</span>
+
+        <span>
+            <i class="fas fa-user"></i>
+            Profile
+        </span>
+
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="flash-success">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            <i class="fas fa-user-graduate"></i>
+        </div>
+
+        <h2 class="profile-name">
+            {{ student.name }}
+        </h2>
+
+        <p class="profile-email">
+            {{ student.email }}
+        </p>
+
+        <div style="text-align:left;margin-top:25px;">
+
+            <div class="profile-detail">
+
+                <span class="profile-label">
+
+                    <i class="fas fa-id-card"></i>
+
+                    Roll Number
+
+                </span>
+
+                <span class="profile-value">
+
+                    {{ student.roll_no }}
+
+                </span>
+
+            </div>
+
+            <div class="profile-detail">
+
+                <span class="profile-label">
+
+                    <i class="fas fa-building"></i>
+
+                    Department
+
+                </span>
+
+                <span class="profile-value">
+
+                    {{ student.department }}
+
+                </span>
+
+            </div>
+
+            <div class="profile-detail">
+
+                <span class="profile-label">
+
+                    <i class="fas fa-envelope"></i>
+
+                    Email
+
+                </span>
+
+                <span class="profile-value">
+
+                    {{ student.email }}
+
+                </span>
+
+            </div>
+
+            <div class="profile-detail">
+
+                <span class="profile-label">
+
+                    <i class="fas fa-user-tag"></i>
+
+                    Role
+
+                </span>
+
+                <span class="profile-value">
+
+                    {{ student.role.title() }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark-mode")
+    );
+
+}
+
+if(localStorage.getItem("darkMode")==="true"){
+
+    document.body.classList.add("dark-mode");
+
+}
+
+</script>
+
+</body>
+
+</html>

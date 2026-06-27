@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Student Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="header">
+
+        <div>
+
+            <h1>
+                <i class="fas fa-users"></i>
+                Student Management
+            </h1>
+
+        </div>
+
+        <a href="/teacher-dashboard" class="logout-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <nav class="breadcrumb" style="margin-bottom:20px;color:white;">
+
+        <a href="/teacher-dashboard"
+           style="color:rgba(255,255,255,0.8);text-decoration:none;">
+
+            <i class="fas fa-home"></i>
+
+            Home
+
+        </a>
+
+        <span style="margin:0 10px;">/</span>
+
+        <span>
+
+            <i class="fas fa-users"></i>
+
+            Students
+
+        </span>
+
+    </nav>
+<div class="card" style="margin-bottom:20px;">
+
+    <form method="GET">
+
+        <label>
+            <i class="fas fa-building"></i>
+            Filter by Department
+        </label>
+
+        <br><br>
+
+        <select
+            name="department"
+            onchange="this.form.submit()">
+
+            <option value="">
+                All Departments
+            </option>
+
+            {% for dept in departments %}
+
+            <option
+                value="{{ dept }}"
+                {% if dept == selected_department %}selected{% endif %}>
+
+                {{ dept }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </form>
+
+</div>
+    <div class="table-container">
+
+        {% if students %}
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th><i class="fas fa-id-card"></i> Roll No</th>
+
+                <th><i class="fas fa-user"></i> Name</th>
+
+                <th><i class="fas fa-building"></i> Department</th>
+
+                <th><i class="fas fa-envelope"></i> Email</th>
+
+                <th><i class="fas fa-tasks"></i> Tasks</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in students %}
+
+            <tr>
+
+                <td>
+
+                    {{ item.student.roll_no }}
+
+                </td>
+
+                <td>
+
+                    {{ item.student.name }}
+
+                </td>
+
+                <td>
+
+                    {{ item.student.department }}
+
+                </td>
+
+                <td>
+
+                    {{ item.student.email }}
+
+                </td>
+
+                <td>
+
+                    {% if item.task_count == 0 %}
+
+                        <span style="color:#e53e3e;">
+
+                            <i class="fas fa-times-circle"></i>
+
+                            No Tasks
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-completed">
+
+                            <i class="fas fa-check-circle"></i>
+
+                            {{ item.task_count }} Assigned
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="empty-message">
+
+            <i class="fas fa-user-graduate"
+               style="font-size:60px;display:block;margin-bottom:20px;"></i>
+
+            No students registered yet.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark-mode")
+    );
+
+}
+
+if(localStorage.getItem("darkMode")==="true"){
+
+    document.body.classList.add("dark-mode");
+
+}
+
+</script>
+
+</body>
+
+</html>

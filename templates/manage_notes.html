@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="header">
+
+        <div>
+            <h1>
+                <i class="fas fa-book"></i>
+                Notes Management
+            </h1>
+        </div>
+
+        <a href="/teacher-dashboard" class="logout-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <nav class="breadcrumb" style="margin-bottom:20px;color:white;">
+
+        <a href="/teacher-dashboard"
+           style="color:rgba(255,255,255,0.8);text-decoration:none;">
+
+            <i class="fas fa-home"></i>
+
+            Home
+
+        </a>
+
+        <span style="margin:0 10px;">/</span>
+
+        <span>
+
+            <i class="fas fa-book"></i>
+
+            Notes
+
+        </span>
+
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="flash-success">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="form-container">
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>
+
+                    <i class="fas fa-heading"></i>
+
+                    Title
+
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    <i class="fas fa-align-left"></i>
+
+                    Notes / Google Drive Link
+
+                </label>
+
+                <textarea
+                    name="content"
+                    rows="8"
+                    placeholder="Write notes or paste a Google Drive link here."
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    <i class="fas fa-users"></i>
+
+                    Assign To
+
+                </label>
+
+                <div class="radio-group">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="assign_type"
+                            value="all"
+                            checked>
+
+                        <i class="fas fa-users"></i>
+
+                        All Students
+
+                    </label>
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="assign_type"
+                            value="single">
+
+                        <i class="fas fa-user"></i>
+
+                        One Student
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    <i class="fas fa-user-graduate"></i>
+
+                    Select Student
+
+                </label>
+
+                <select name="student_id">
+
+                    {% for student in students %}
+
+                    <option value="{{ student.id }}">
+
+                        {{ student.roll_no }}
+                        |
+                        {{ student.name }}
+                        |
+                        {{ student.department }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                <i class="fas fa-upload"></i>
+
+                Publish Notes
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark-mode")
+    );
+
+}
+
+if(localStorage.getItem("darkMode")==="true"){
+
+    document.body.classList.add("dark-mode");
+
+}
+
+</script>
+
+</body>
+</html>

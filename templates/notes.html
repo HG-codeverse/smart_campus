@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-book"></i> Study Notes</h1>
+            </div>
+            <a href="/student-dashboard" class="logout-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+        
+        <nav class="breadcrumb" style="margin-bottom: 20px; color: white;">
+            <a href="/student-dashboard" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-home"></i> Home</a>
+            <span style="margin: 0 10px;">/</span>
+            <span style="color: white;"><i class="fas fa-book"></i> Study Notes</span>
+        </nav>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="flash-success">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="form-group" style="margin-bottom: 20px; max-width: 300px;">
+            <input type="text" id="noteSearch" placeholder="🔍 Search notes..." onkeyup="filterNotes()" style="width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 8px;">
+        </div>
+        
+        {% if notes %}
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                {% for note in notes %}
+                <div class="note-card">
+                    <h3><i class="fas fa-file-alt"></i> {{ note.title }}</h3>
+                    <div class="note-card-content">{{ note.content }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="table-container">
+                <p class="empty-message"><i class="fas fa-folder-open" style="display: block; font-size: 48px; margin-bottom: 15px;"></i> No notes available</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+        function filterNotes() {
+            const search = document.getElementById('noteSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.note-card');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const content = card.querySelector('.note-card-content').textContent.toLowerCase();
+                card.style.display = (title.includes(search) || content.includes(search)) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

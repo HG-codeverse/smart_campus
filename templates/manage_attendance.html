@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="header">
+
+        <div>
+            <h1>
+                <i class="fas fa-calendar-check"></i>
+                Attendance Management
+            </h1>
+        </div>
+
+        <a href="/teacher-dashboard" class="logout-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <nav class="breadcrumb" style="margin-bottom:20px;color:white;">
+
+        <a href="/teacher-dashboard"
+           style="color:rgba(255,255,255,0.8);text-decoration:none;">
+
+            <i class="fas fa-home"></i>
+
+            Home
+
+        </a>
+
+        <span style="margin:0 10px;">/</span>
+
+        <span>
+
+            <i class="fas fa-calendar-check"></i>
+
+            Attendance
+
+        </span>
+
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="flash-success">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="form-container">
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>
+
+                    <i class="fas fa-calendar"></i>
+
+                    Select Date
+
+                </label>
+
+                <input
+                    type="date"
+                    name="attendance_date"
+                    required>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>Roll No</th>
+
+                    <th>Name</th>
+
+                    <th>Department</th>
+
+                    <th>Attendance</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+
+                        {{ student.roll_no }}
+
+                    </td>
+
+                    <td>
+
+                        {{ student.name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ student.department }}
+
+                    </td>
+
+                    <td>
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="student_{{ student.id }}"
+                                value="Present"
+                                required>
+
+                            <i class="fas fa-check"
+                               style="color:green;"></i>
+
+                            Present
+
+                        </label>
+
+                        &nbsp;&nbsp;
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="student_{{ student.id }}"
+                                value="Absent">
+
+                            <i class="fas fa-times"
+                               style="color:red;"></i>
+
+                            Absent
+
+                        </label>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <br>
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                <i class="fas fa-save"></i>
+
+                Save Attendance
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark-mode")
+    );
+
+}
+
+if(localStorage.getItem("darkMode")==="true"){
+
+    document.body.classList.add("dark-mode");
+
+}
+
+</script>
+
+</body>
+
+</html>

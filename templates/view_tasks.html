@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Assigned Tasks</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="header">
+
+        <div>
+            <h1>
+                <i class="fas fa-eye"></i>
+                All Assigned Tasks
+            </h1>
+        </div>
+
+        <a href="/teacher-dashboard" class="logout-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <nav class="breadcrumb" style="margin-bottom:20px;color:white;">
+
+        <a href="/teacher-dashboard"
+           style="color:rgba(255,255,255,0.8);text-decoration:none;">
+
+            <i class="fas fa-home"></i>
+
+            Home
+
+        </a>
+
+        <span style="margin:0 10px;">/</span>
+
+        <span>
+
+            <i class="fas fa-eye"></i>
+
+            View Tasks
+
+        </span>
+
+    </nav>
+
+    <div class="table-container">
+
+        {% if tasks %}
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Roll No</th>
+
+                <th>Name</th>
+
+                <th>Department</th>
+
+                <th>Task</th>
+
+                <th>Description</th>
+
+                <th>Status</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in tasks %}
+
+            <tr>
+
+                <td>
+
+                    {{ item.student.roll_no }}
+
+                </td>
+
+                <td>
+
+                    {{ item.student.name }}
+
+                </td>
+
+                <td>
+
+                    {{ item.student.department }}
+
+                </td>
+
+                <td>
+
+                    {{ item.task.title }}
+
+                </td>
+
+                <td>
+
+                    {{ item.task.description }}
+
+                </td>
+
+                <td>
+
+                    {% if item.task.status == "Completed" %}
+
+                        <span class="status-completed">
+
+                            <i class="fas fa-check-circle"></i>
+
+                            Completed
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-pending">
+
+                            <i class="fas fa-clock"></i>
+
+                            Pending
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="empty-message">
+
+            <i class="fas fa-inbox"
+               style="font-size:60px;display:block;margin-bottom:20px;"></i>
+
+            No tasks assigned yet.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark-mode")
+    );
+
+}
+
+if(localStorage.getItem("darkMode")==="true"){
+
+    document.body.classList.add("dark-mode");
+
+}
+
+</script>
+
+</body>
+</html>
